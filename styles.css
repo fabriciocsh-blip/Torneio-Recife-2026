@@ -57,3 +57,9 @@ footer a{color:#ffc928;text-decoration:none}
  .game{grid-template-columns:55px minmax(0,1fr) 54px}
  .team-versus span{max-width:95px}
 }
+/* Botões de ações das partidas no painel administrativo */
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.admin-actions button{flex:1;min-width:130px}
+.admin-actions .edit-btn{background:#8b6b21}
+.admin-actions .clear-btn{background:#a83232}
+.admin-actions .clear-btn:disabled{opacity:.4;cursor:not-allowed}
