@@ -11,7 +11,7 @@ const teamCategory = {"SUB-14": ["AADB (PE)","Aeroclube (RN)","Basquete Campestr
 "SUB-16":["AADB (PE)","Aeroclube (RN)","BNB Clube (CE)","CBC (PE)","CRB (AL)","CTC/Banese (SE)","Desportivo Rio Grande (RN)","Dino Basquetebol (PE)","Dunk Basketball (CE)","Fitcamp (PE)","Iate Clube Pajussara (AL)","Marechais (AL)","PE Dream Team","RA10 Omnimagem (CE)","Sport Recife (PE)"],
 "SUB-18":["AADB (PE)","Basquete Elite (RN)","BNB Clube (CE)","CTC/Banese (SE)","Desportivo Rio Grande (RN)","Dunk Basketball (CE)","Fitcamp (PE)","Iate Clube Pajussara (AL)","Mandacaru (PE)","Sport Recife (PE)"]};
 const TEAM_LOGOS = [
- ["aadb","assets/teams/1_aadb.png"],["aeroclube","assets/teams/1_Aero%20clube.png"],["aero clube","assets/teams/1_Aero%20clube.png"],
+ ["aadb","assets/teams/1_aadb.png"],["aeroclube","assets/teams/aeroclube.png"],
  ["basquete elite","assets/teams/1_Basquete%20elite.png"],["bnb clube","assets/teams/1_Bnb%20Clube.png"],
  ["campestre","assets/teams/1_Campestre%20Basquete.png"],["cbc","assets/teams/1_CBC.png"],
  ["crb","assets/teams/1_CRB.png"],["ctc/banese","assets/teams/1_CTC-Banese.png"],
@@ -21,7 +21,7 @@ const TEAM_LOGOS = [
  ["mandacaru","assets/teams/1_Mandacaru.png"],["marechais","assets/teams/1_Marechais.png"],
  ["omnimagem","assets/teams/1_Omnimagem%20basketball.png"],["sport","assets/teams/1_Sport.png"]
 ];
-function normalizedName(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function normalizedName(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]/g,"")}
 function teamLogo(team){const n=normalizedName(team);const hit=TEAM_LOGOS.find(([key])=>n.includes(normalizedName(key)));return hit?hit[1]:""}
 function teamMark(team,extra=""){const src=teamLogo(team);return src?`<img class="team-mark ${extra}" src="${src}" alt="" loading="lazy">`:`<span class="team-mark-fallback ${extra}">🏀</span>`}
 
