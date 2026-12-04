@@ -11,7 +11,7 @@ const teamCategory = {"SUB-14": ["AADB (PE)","Aeroclube (RN)","Basquete Campestr
 "SUB-16":["AADB (PE)","Aeroclube (RN)","BNB Clube (CE)","CBC (PE)","CRB (AL)","CTC/Banese (SE)","Desportivo Rio Grande (RN)","Dino Basquetebol (PE)","Dunk Basketball (CE)","Fitcamp (PE)","Iate Clube Pajussara (AL)","Marechais (AL)","PE Dream Team","RA10 Omnimagem (CE)","Sport Recife (PE)"],
 "SUB-18":["AADB (PE)","Basquete Elite (RN)","BNB Clube (CE)","CTC/Banese (SE)","Desportivo Rio Grande (RN)","Dunk Basketball (CE)","Fitcamp (PE)","Iate Clube Pajussara (AL)","Mandacaru (PE)","Sport Recife (PE)"]};
 const TEAM_LOGOS = [
- ["aadb","assets/teams/1_aadb.png"],["aero clube","assets/teams/1_Aero%20clube.png"],
+ ["aadb","assets/teams/1_aadb.png"],["aeroclube","assets/teams/1_Aero%20clube.png"],["aero clube","assets/teams/1_Aero%20clube.png"],
  ["basquete elite","assets/teams/1_Basquete%20elite.png"],["bnb clube","assets/teams/1_Bnb%20Clube.png"],
  ["campestre","assets/teams/1_Campestre%20Basquete.png"],["cbc","assets/teams/1_CBC.png"],
  ["crb","assets/teams/1_CRB.png"],["ctc/banese","assets/teams/1_CTC-Banese.png"],
