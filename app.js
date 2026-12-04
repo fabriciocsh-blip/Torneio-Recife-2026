@@ -7,8 +7,8 @@ let session = null, activeDay = "";
 const $ = id => document.getElementById(id);
 const dates = [...new Set(games.map(g=>g.game_date))];
 const teams = [...new Set(games.flatMap(g=>[g.team_a,g.team_b]))].sort();
-const teamCategory = {"SUB-14": ["AADB (PE)","aeroclube","Basquete Campestre (PB)","BNB Clube (CE)","CRB (AL)","CTC/Banese (SE)","Desportivo Rio Grande (RN)","Dino Basquetebol (PE)","Fitcamp (PE)","Iate Clube Pajussara (AL)","Mandacaru (PE)","Marechais (AL)","RA10 Omnimagem (CE)","Sport Recife (PE)"],
-"SUB-16":["AADB (PE)","aeroclube","BNB Clube (CE)","CBC (PE)","CRB (AL)","CTC/Banese (SE)","Desportivo Rio Grande (RN)","Dino Basquetebol (PE)","Dunk Basketball (CE)","Fitcamp (PE)","Iate Clube Pajussara (AL)","Marechais (AL)","PE Dream Team","RA10 Omnimagem (CE)","Sport Recife (PE)"],
+const teamCategory = {"SUB-14": ["AADB (PE)","Aeroclube (RN)","Basquete Campestre (PB)","BNB Clube (CE)","CRB (AL)","CTC/Banese (SE)","Desportivo Rio Grande (RN)","Dino Basquetebol (PE)","Fitcamp (PE)","Iate Clube Pajussara (AL)","Mandacaru (PE)","Marechais (AL)","RA10 Omnimagem (CE)","Sport Recife (PE)"],
+"SUB-16":["AADB (PE)","Aeroclube (RN)","BNB Clube (CE)","CBC (PE)","CRB (AL)","CTC/Banese (SE)","Desportivo Rio Grande (RN)","Dino Basquetebol (PE)","Dunk Basketball (CE)","Fitcamp (PE)","Iate Clube Pajussara (AL)","Marechais (AL)","PE Dream Team","RA10 Omnimagem (CE)","Sport Recife (PE)"],
 "SUB-18":["AADB (PE)","Basquete Elite (RN)","BNB Clube (CE)","CTC/Banese (SE)","Desportivo Rio Grande (RN)","Dunk Basketball (CE)","Fitcamp (PE)","Iate Clube Pajussara (AL)","Mandacaru (PE)","Sport Recife (PE)"]};
 const TEAM_LOGOS = [
  ["aadb","assets/teams/1_aadb.png"],["aeroclube","assets/teams/aeroclube.png"],
