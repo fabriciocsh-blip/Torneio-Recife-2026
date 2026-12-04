@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17130c">
+<title>5º Torneio Recife de Basquete</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img class="brand-logo" src="assets/logo/1_Torneio%20recife.png" alt="5º Torneio Recife de Basquete"><div><b>5º TORNEIO RECIFE</b><small>BASQUETE · 2026</small></div></div>
+  <nav><a href="#jogos">Jogos</a><a href="#classificacao">Classificação</a><a href="#identidade">Equipes</a><button id="adminOpen" class="outline">Área da organização</button></nav>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">16 A 20 DE DEZEMBRO · RECIFE / PE</span>
+    <h1>O basquete<br><em>acontece aqui.</em></h1>
+    <p>Uma celebração do basquete de base. Acompanhe a programação, os resultados e a classificação do 5º Torneio Recife de Basquete.</p>
+    <div class="hero-actions"><a class="cta" href="#jogos">Ver tabela de jogos <span>↗</span></a><span class="live"><i></i> Acompanhe a competição</span></div>
+    <div class="stats"><div><b>3</b><small>CATEGORIAS</small></div><div><b>39</b><small>EQUIPES</small></div><div><b>5</b><small>DIAS DE JOGOS</small></div></div>
+  </div>
+  <div class="hero-emblem"><img src="assets/logo/1_Torneio%20recife.png" alt="Logo oficial do 5º Torneio Recife de Basquete"></div>
+</section>
+
+<section class="section" id="jogos">
+ <div class="section-head"><div><span class="eyebrow">ACOMPANHE A COMPETIÇÃO</span><h2>Tabela de jogos</h2></div><span class="updated" id="lastUpdate">Carregando programação…</span></div>
+ <div class="filters">
+  <label>Categoria<select id="catFilter"><option value="">Todas as categorias</option><option>SUB-14</option><option>SUB-16</option><option>SUB-18</option></select></label>
+  <label>Data<select id="dateFilter"><option value="">Todas as datas</option></select></label>
+  <label>Ginásio<select id="venueFilter"><option value="">Todos os ginásios</option><option>Sport Club do Recife</option><option>Centro Esportivo Santos Dumont</option></select></label>
+  <label class="search">Equipe<input id="teamFilter" placeholder="Buscar equipe…"></label>
+ </div>
+ <div class="daybar" id="daybar"></div>
+ <div id="gamesList" class="games-list"></div>
+</section>
+
+<section class="section dark-section" id="classificacao">
+ <div class="section-head"><div><span class="eyebrow">DISPUTA PONTO A PONTO</span><h2>Classificação</h2></div><span class="updated">Atualizada com os resultados lançados</span></div>
+ <div class="tabs" id="standTabs"><button class="active" data-cat="SUB-14">SUB-14</button><button data-cat="SUB-16">SUB-16</button><button data-cat="SUB-18">SUB-18</button></div>
+ <div id="standings" class="standings"></div>
+ <p class="note">A classificação é calculada automaticamente a partir dos placares registrados pela organização. Critérios de desempate devem seguir o regulamento oficial.</p>
+</section>
+
+<section class="section" id="identidade">
+ <div class="section-head"><div><span class="eyebrow">QUEM FAZ A COMPETIÇÃO</span><h2>Equipes confirmadas</h2></div><span class="updated">Clubes participantes</span></div>
+ <div id="teamsGrid" class="teams-grid"></div>
+</section>
+<section class="section partners-section" id="parceiros">
+ <div class="section-head"><div><span class="eyebrow">JUNTOS PELO ESPORTE</span><h2>Patrocínio</h2></div></div>
+ <div id="sponsorsGrid" class="partners-grid"></div>
+ <div class="section-head support-heading"><div><span class="eyebrow">APOIO INSTITUCIONAL</span><h2>Apoio</h2></div></div>
+ <div id="supportGrid" class="partners-grid support-grid"></div>
+</section>
+</main>
+<footer><div class="brand"><img class="brand-logo" src="assets/logo/1_Torneio%20recife.png" alt=""><div><b>5º TORNEIO RECIFE</b><small>BASQUETE · 2026</small></div></div><span>Organização · Federação Pernambucana de Basketball</span><a href="#parceiros">Patrocinadores e apoiadores</a></footer>
+
+<div class="modal hidden" id="adminModal"><div class="modal-card">
+ <button class="close" id="closeAdmin">×</button>
+ <div id="loginPanel"><span class="eyebrow">ACESSO RESTRITO</span><h2>Área da organização</h2><p>Entre com o usuário autorizado para lançar e corrigir resultados.</p>
+ <label>E-mail<input id="email" type="email" placeholder="organização@exemplo.com"></label>
+ <label>Senha<input id="password" type="password" placeholder="Sua senha"></label>
+ <button class="cta full" id="loginBtn">Entrar no painel</button><p class="error" id="loginError"></p></div>
+ <div id="adminPanel" class="hidden"><div class="admin-head"><div><span class="eyebrow">PAINEL ADMINISTRATIVO</span><h2>Gerenciar partidas</h2></div><button id="logoutBtn" class="outline">Sair</button></div>
+ <p class="admin-hint">Lance ou corrija os placares. Ao salvar, o resultado e a classificação são atualizados para todos os visitantes.</p>
+ <div class="admin-filters"><select id="adminCat"><option value="">Todas as categorias</option><option>SUB-14</option><option>SUB-16</option><option>SUB-18</option></select><input id="adminSearch" placeholder="Buscar equipe ou jogo…"></div>
+ <div id="adminGames" class="admin-games"></div>
+ </div>
+</div></div>
+<div id="toast" class="toast"></div>
+<script src="seed.js"></script><script src="app.js"></script>
+</body></html>
