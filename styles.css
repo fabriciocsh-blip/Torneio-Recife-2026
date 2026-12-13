@@ -84,3 +84,16 @@ footer a{color:#ffc928;text-decoration:none}
 .admin-game{grid-template-columns:minmax(210px,1fr) repeat(4,72px) 85px}
 @media(max-width:800px){.club-directory{grid-template-columns:repeat(2,minmax(0,1fr))}.club-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-game{grid-template-columns:minmax(150px,1fr) repeat(2,60px)}.club-match{grid-template-columns:1fr 1fr}.club-match small{grid-column:1/3}}
 @media(max-width:480px){.club-directory{grid-template-columns:1fr}.club-detail{padding:14px}.club-card strong{font-size:14px}.club-profile-title h3{font-size:22px}.club-metrics{gap:7px}.club-metrics>div{padding:12px 5px}.club-metrics b{font-size:25px}}
+
+
+/* Classificação organizada por grupos e projeção de semifinalistas */
+.group-standings{margin:18px 0 28px}
+.group-standings h3,.qualification-box h3{font:800 19px 'Barlow Condensed';letter-spacing:1px;color:var(--yellow);margin:0 0 10px}
+.qualification-box{margin-top:28px;padding:20px;background:#272117;border:1px solid #59492a;border-radius:7px}
+.qualification-box p{font-size:11px;color:#c8bfae;margin:0 0 14px}
+.qualification-box>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.qualification-box>div>span{display:flex;align-items:center;gap:8px;background:#342c1d;border-radius:5px;padding:10px;min-width:0}
+.qualification-box img{width:32px;height:32px;object-fit:contain;flex:none}
+.qualification-box b{font-size:10px;line-height:1.3}
+.qualification-box small{display:block;color:#d2b86e;font-size:8px}
+@media(max-width:700px){.qualification-box>div{grid-template-columns:repeat(2,minmax(0,1fr))}}
