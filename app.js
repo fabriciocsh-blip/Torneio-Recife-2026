@@ -47,21 +47,43 @@ const teamCategory = {
   ]
 };
 const teamGroups = {
-  "AADB (PE)": "A",
-  "Aeroclube (RN)": "A",
-  "CRB (AL)": "A",
-  "Dino Basquetebol (PE)": "B",
-  "Marechais (AL)": "C",
-  "BNB Clube (CE)": "A",
-  "Desportivo Rio Grande (RN)": "C",
-  "Fitcamp (PE)": "A",
-  "Sport Recife (PE)": "B",
-  "CTC/Banese (SE)": "B",
-  "Iate Clube Pajussara (AL)": "B",
-  "PE Dream Team (PE)": "C",
-  "Dunk Basketball (CE)": "B",
-  "RA10 Omnimagem (CE)": "C",
-  "Basquete Elite (RN)": "A"
+  "SUB-14": {
+    "AADB (PE)": "A",
+    "Aeroclube (RN)": "A",
+    "CRB (AL)": "A",
+    "Dino Basquetebol (PE)": "A",
+    "Marechais (AL)": "B",
+    "BNB Clube (CE)": "B",
+    "Desportivo Rio Grande (RN)": "B",
+    "Fitcamp (PE)": "B",
+    "Sport Recife (PE)": "C",
+    "CTC/Banese (SE)": "C",
+    "Iate Clube Pajussara (AL)": "C",
+    "PE Dream Team (PE)": "C"
+  },
+  "SUB-16": {
+    "Sport Recife (PE)": "A",
+    "AADB (PE)": "A",
+    "Aeroclube (RN)": "A",
+    "Dunk Basketball (CE)": "A",
+    "CTC/Banese (SE)": "B",
+    "BNB Clube (CE)": "B",
+    "Dino Basquetebol (PE)": "B",
+    "Iate Clube Pajussara (AL)": "B",
+    "RA10 Omnimagem (CE)": "C",
+    "Desportivo Rio Grande (RN)": "C",
+    "Fitcamp (PE)": "C",
+    "Marechais (AL)": "C"
+  },
+  "SUB-18": {
+    "BNB Clube (CE)": "A",
+    "AADB (PE)": "A",
+    "Basquete Elite (RN)": "A",
+    "Fitcamp (PE)": "A",
+    "Iate Clube Pajussara (AL)": "B",
+    "Dunk Basketball (CE)": "B",
+    "Sport Recife (PE)": "B"
+  }
 };
 const TEAM_LOGOS = [
  ["aadb","assets/teams/1_aadb.png"],["aeroclube","assets/teams/aeroclube.png"],
@@ -83,8 +105,8 @@ function scoreText(g){return g.score_a!==null&&g.score_b!==null?`${g.score_a} ×
 function filtered(){return games.filter(g=>(!$("catFilter").value||g.category===$("catFilter").value)&&(!$("dateFilter").value||g.game_date===$("dateFilter").value)&&(!$("venueFilter").value||g.venue===$("venueFilter").value)&&(!activeDay||g.game_date===activeDay)&&(! $("teamFilter").value||(`${g.team_a} ${g.team_b}`).toLowerCase().includes($("teamFilter").value.toLowerCase())))}
 function renderDays(){ $("daybar").innerHTML=`<button class="${!activeDay?'active':''}" data-day="">TODOS OS DIAS</button>`+dates.map(d=>`<button class="${activeDay===d?'active':''}" data-day="${d}">${d.slice(0,5)}</button>`).join("");$("daybar").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeDay=b.dataset.day;renderDays();renderGames()})}
 function renderGames(){let arr=filtered();$("gamesList").innerHTML=arr.length?arr.map(g=>`<article class="game"><div class="game-time">${g.game_time}<small>JOGO ${g.game_no}</small></div><div class="match"><div class="team-versus">${teamMark(g.team_a)}<span>${g.team_a}</span></div><span class="versus">×</span><div class="team-versus">${teamMark(g.team_b)}<span>${g.team_b}</span></div></div><div class="score">${scoreText(g)}</div><div class="status ${g.status==='Finalizado'?'final':''}">${g.status}</div><div class="game-meta">${g.category} · ${g.phase} ${g.group_name?`· Grupo ${g.group_name}`:""}<br>${g.venue}</div></article>`).join(""):`<div class="empty">Nenhuma partida encontrada com esses filtros.</div>`}
-function standings(cat){const rows={};(teamCategory[cat]||[]).forEach(t=>rows[t]={team:t,group:teamGroups[t],gp:0,w:0,l:0,pf:0,pa:0,pts:0});games.filter(g=>g.category===cat&&g.score_a!==null&&g.score_b!==null).forEach(g=>[[g.team_a,g.score_a,g.score_b],[g.team_b,g.score_b,g.score_a]].forEach(([t,pf,pa])=>{if(!rows[t])return;const r=rows[t];r.gp++;r.pf+=Number(pf);r.pa+=Number(pa);if(pf>pa){r.w++;r.pts+=2}else{r.l++;r.pts+=1}}));const cmp=(a,b)=>b.pts-a.pts-(0)||((b.pf-b.pa)-(a.pf-a.pa))||(a.pa-b.pa)||(b.pf-a.pf);return Object.values(rows).sort((a,b)=>cmp(a,b))}
-function renderStand(cat){const rs=standings(cat);const groups=[...new Set((teamCategory[cat]||[]).map(t=>teamGroups[t]))].sort();const table=(arr)=>`<div class="group-standings"><h3>GRUPO ${arr[0]?.group||""}</h3><table><thead><tr><th>EQUIPE</th><th>J</th><th>V</th><th>D</th><th>PF</th><th>PC</th><th>SALDO</th><th>PTS</th></tr></thead><tbody>${arr.map((r,i)=>`<tr><td><span class="stand-team">${teamMark(r.team)}<span>${i+1}. ${r.team}</span></span></td><td>${r.gp}</td><td>${r.w}</td><td>${r.l}</td><td>${r.pf}</td><td>${r.pa}</td><td>${r.pf-r.pa}</td><td><b>${r.pts}</b></td></tr>`).join("")}</tbody></table></div>`;
+function standings(cat){const rows={};(teamCategory[cat]||[]).forEach(t=>rows[t]={team:t,group:teamGroups[cat]?.[t],gp:0,w:0,l:0,pf:0,pa:0,pts:0});games.filter(g=>g.category===cat&&g.score_a!==null&&g.score_b!==null).forEach(g=>[[g.team_a,g.score_a,g.score_b],[g.team_b,g.score_b,g.score_a]].forEach(([t,pf,pa])=>{if(!rows[t])return;const r=rows[t];r.gp++;r.pf+=Number(pf);r.pa+=Number(pa);if(pf>pa){r.w++;r.pts+=2}else{r.l++;r.pts+=1}}));const cmp=(a,b)=>b.pts-a.pts||((b.pf-b.pa)-(a.pf-a.pa))||(a.pa-b.pa)||(b.pf-a.pf);return Object.values(rows).sort((a,b)=>cmp(a,b))}
+function renderStand(cat){const rs=standings(cat);const groups=[...new Set((teamCategory[cat]||[]).map(t=>teamGroups[cat]?.[t]))].sort();const table=(arr)=>`<div class="group-standings"><h3>GRUPO ${arr[0]?.group||""}</h3><table><thead><tr><th>EQUIPE</th><th>J</th><th>V</th><th>D</th><th>PF</th><th>PC</th><th>SALDO</th><th>PTS</th></tr></thead><tbody>${arr.map((r,i)=>`<tr><td><span class="stand-team">${teamMark(r.team)}<span>${i+1}. ${r.team}</span></span></td><td>${r.gp}</td><td>${r.w}</td><td>${r.l}</td><td>${r.pf}</td><td>${r.pa}</td><td>${r.pf-r.pa}</td><td><b>${r.pts}</b></td></tr>`).join("")}</tbody></table></div>`;
 const byGroup=groups.map(g=>rs.filter(r=>r.group===g).sort((a,b)=>b.pts-a.pts||((b.pf-b.pa)-(a.pf-a.pa))||(a.pa-b.pa)||(b.pf-a.pf)));
 let qualified=[];if(cat==="SUB-18"){qualified=byGroup.flatMap(g=>g.slice(0,2));}else{const leaders=byGroup.map(g=>g[0]).filter(Boolean);const runners=byGroup.map(g=>g[1]).filter(Boolean).sort((a,b)=>b.pts-a.pts||((b.pf-b.pa)-(a.pf-a.pa))||(a.pa-b.pa));qualified=[...leaders,...runners.slice(0,1)];}
 const qualification=qualified.length?`<div class="qualification-box"><h3>PROJEÇÃO DE CLASSIFICADOS</h3><p>${cat==="SUB-18"?"Os dois primeiros de cada chave avançam às semifinais.":"Os líderes dos três grupos e o melhor segundo colocado avançam às semifinais."}</p><div>${qualified.map(r=>`<span>${teamMark(r.team)}<b>${r.team}</b><small>Grupo ${r.group}</small></span>`).join("")}</div></div>`:"";
