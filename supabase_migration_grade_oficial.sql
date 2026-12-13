@@ -1,5 +1,8 @@
 -- Grade oficial: Grade_Torneio_Recife_2026_Dino_Remanejamento_17-12.xlsx
 -- Execute no SQL Editor do Supabase depois de publicar os arquivos atualizados.
+-- Garante que os campos de faltas também existam na tabela.
+alter table public.games add column if not exists fouls_a integer;
+alter table public.games add column if not exists fouls_b integer;
 -- Interrompe se houver placares lançados, para não apagar resultados/súmulas.
 begin;
 do $$
