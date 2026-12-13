@@ -10,7 +10,7 @@
 <body>
 <header class="topbar">
   <div class="brand"><img class="brand-logo" src="assets/logo/1_Torneio%20recife.png" alt="5º Torneio Recife de Basquete"><div><b>5º TORNEIO RECIFE</b><small>BASQUETE · 2026</small></div></div>
-  <nav><a href="#jogos">Jogos</a><a href="#classificacao">Classificação</a><a href="#identidade">Equipes</a><button id="adminOpen" class="outline">Área da organização</button></nav>
+  <nav><a href="#jogos">Jogos</a><a href="#classificacao">Classificação</a><a href="#clubes">Clubes</a><a href="#identidade">Equipes</a><button id="adminOpen" class="outline">Área da organização</button></nav>
 </header>
 <main>
 <section class="hero">
@@ -43,6 +43,12 @@
  <p class="note">A classificação é calculada automaticamente a partir dos placares registrados pela organização. Critérios de desempate devem seguir o regulamento oficial.</p>
 </section>
 
+<section class="section clubs-section" id="clubes">
+ <div class="section-head"><div><span class="eyebrow">DESEMPENHO DAS EQUIPES</span><h2>Clubes e estatísticas</h2></div><span class="updated">Dados atualizados pelas súmulas validadas</span></div>
+ <div class="tabs" id="clubTabs"><button class="active" data-cat="SUB-14">SUB-14</button><button data-cat="SUB-16">SUB-16</button><button data-cat="SUB-18">SUB-18</button></div>
+ <div id="clubDirectory" class="club-directory"></div>
+ <div id="clubDetail" class="club-detail"><div class="empty">Selecione um clube para consultar suas estatísticas.</div></div>
+</section>
 <section class="section" id="identidade">
  <div class="section-head"><div><span class="eyebrow">QUEM FAZ A COMPETIÇÃO</span><h2>Equipes confirmadas</h2></div><span class="updated">Clubes participantes</span></div>
  <div id="teamsGrid" class="teams-grid"></div>
@@ -63,7 +69,7 @@
  <label>Senha<input id="password" type="password" placeholder="Sua senha"></label>
  <button class="cta full" id="loginBtn">Entrar no painel</button><p class="error" id="loginError"></p></div>
  <div id="adminPanel" class="hidden"><div class="admin-head"><div><span class="eyebrow">PAINEL ADMINISTRATIVO</span><h2>Gerenciar partidas</h2></div><button id="logoutBtn" class="outline">Sair</button></div>
- <p class="admin-hint">Lance ou corrija os placares. Ao salvar, o resultado e a classificação são atualizados para todos os visitantes.</p>
+ <p class="admin-hint">Lance ou corrija placares e faltas de cada equipe. Os dados alimentam automaticamente a classificação e as páginas dos clubes.</p>
  <div class="admin-filters"><select id="adminCat"><option value="">Todas as categorias</option><option>SUB-14</option><option>SUB-16</option><option>SUB-18</option></select><input id="adminSearch" placeholder="Buscar equipe ou jogo…"></div>
  <div id="adminGames" class="admin-games"></div>
  </div>
